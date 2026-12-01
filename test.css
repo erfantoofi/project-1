@@ -1,0 +1,499 @@
+
+@font-face {
+    font-family: 'Traffic';
+    src: url('B\ Traffic\ Bold_0.ttf') format('ttf'),
+         url('B\ Traffic_0.ttf') format('ttf'),
+         url('B\ Traffic_0.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+    font-family: 'Traffic', sans-serif; /* اعمال فونت به کل متن */
+    /* font-family: Arial, sans-serif; */
+    margin: 0;
+    padding: 0;
+    background-color: white; 
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    font-family: 'BNazanin', 'Times New Roman', serif; 
+    font-family: 'Times New Roman', serif; 
+    height: auto;
+}
+* {
+    font-family: 'Traffic', sans-serif;
+}
+:lang(fa) {
+    font-family: 'Traffic', sans-serif;
+}
+header {
+    background-color: rgb(13, 3, 143); 
+    color: #fff;
+    padding: 5px; 
+    position: fixed; 
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000; 
+    height: 60px;
+}
+
+.header-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px;
+    height: 100%;
+}
+
+.additional-box {
+    background-color: lightblue; 
+    color: #000;
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 5px; 
+    position: fixed; 
+    top: 60px; 
+    left: 0; 
+    right: 0;
+    width: 100%; 
+    box-sizing: border-box;
+    height: 50px; 
+    z-index: 999;
+}
+
+
+.container {
+    display: flex;
+    margin-top: 110px; 
+    flex: 1;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: row;
+   
+}
+
+.sidebar {
+    background-color: #ffffff; 
+    padding: 15px;
+    border-right: 1px solid #ddd;
+    height: auto; 
+    text-align: right ;
+    font-size: small;
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+  
+}
+
+.sidebar ul {
+    list-style: none;
+    text-align: end;
+   
+}
+
+.sidebar ul li {
+    margin: 10px 0;
+   
+}
+
+.sidebar ul li a {
+    position: relative;
+    padding-right: 25px; 
+    text-decoration: none;
+    color: #000000; 
+    font-weight: bold; 
+    font-size: medium;
+  
+}
+.sidebar ul li a::before {/* دایره */
+    content: ''; 
+    position: absolute;
+    right: 0; 
+    top: 50%; 
+    transform: translateY(-50%); 
+    width: 10px; 
+    height: 10px; 
+    background-color: #3498db; 
+    border-radius: 50%; 
+    
+}
+.sidebar ul li a:hover {
+    color: #5f5a79;
+    
+}
+.content {
+    flex: 1; /* پر کردن بقیه فضای صفحه */
+    padding: 15px;
+    height: 100vh; /* ارتفاع کامل تا پایین صفحه */
+}
+.auth-nav {/*  پس‌زمینه کادر عضویت و ورود */
+    display: flex;
+    align-items: center;
+    background-color: aqua; 
+    padding: 2px; 
+    border-radius: 5px; 
+    border: 1px solid #ddd; 
+    max-width: 150px;
+    box-sizing: border-box; 
+    margin-bottom: 15px;
+}
+
+.auth-nav a {
+    color: #000; 
+    text-decoration: none;
+    padding: 5px 10px; 
+    display: inline-block;
+    border-radius: 5px; 
+    font-size: 16px; 
+    transition: background-color 0.3s; /* انیمیشن تغییر رنگ */
+    width: 150px;
+   text-align: center;
+}
+.auth-nav a:hover {
+    background-color: #d1d1d1; 
+    
+}
+.search-box {
+    display: flex;
+    align-items: center;
+    background-color: aqua; 
+    border-radius: 15px;
+    border: 1px solid #ddd;
+    padding: 5px; 
+    margin-bottom: 15px;
+    font-weight: bold;
+    font-size:16px ;
+}
+
+.search-box input[type="text"] {
+    padding: 4px;
+    border: none;
+    border-radius: 15px;
+    background-color: transparent;
+    color: black;
+    width: 200px;
+}
+
+.search-box .search-icon {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: rgb(155, 146, 146);
+    border-radius: 15px; 
+    padding: 5px;
+}
+.additional-box { /* قرار دادن کادر جدید درست پایین هدر */
+    background-color: lightblue; 
+    color: #000; 
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 5px; 
+    position: fixed; 
+    top: 60px;
+    left: 0; 
+    right: 0;
+    width: 100%; 
+    box-sizing: border-box;
+    height: 50px; 
+    z-index: 999; 
+    display: flex; 
+    align-items: center; 
+    padding-left: 10px; 
+    padding-right: 10px;
+    justify-content: space-between;
+    text-decoration: none;
+}
+.icon-group {
+    display: flex;
+    align-items: center;
+}
+.icon-group a {
+    font-size: 20px;
+    color: #205563; 
+    margin-right: 20px;
+    transition: color 0.3s; 
+    text-decoration: none;
+}
+
+.icon-group a.fas.fa-heart {
+    color: white; /* رنگ پیش‌فرض  قلب */
+}
+
+.icon-group a.fas.fa-heart:hover,
+.icon-group a.fas.fa-heart:active {
+    color: red; 
+}
+.additional-icons {
+    display: flex;
+    align-items: center; 
+    gap: 20px;
+    text-decoration: none;
+    
+}
+.additional-icons a {
+    color: #205563; 
+    font-size: 15px;
+    text-decoration: none;
+}
+.rang{
+    color: rgb(52, 152, 219) ;
+}
+.small-icon {
+    width: 50px;
+    height: 50px;
+    vertical-align: middle;
+    margin-right: 10px; 
+    float: right; 
+}
+.ery{
+    border-style: solid white center;
+    width: 260px;
+    height: 50px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+   margin-left: 10px;
+   box-shadow: rgb(92, 189, 245) 2px 3px 5px;
+   margin-bottom: 5px;
+}
+.ery a{
+    text-decoration: none;
+    
+}
+.ery a span{
+    color: #2667df;
+    font-weight: bold;
+}
+
+.vasat{
+    text-align: center;
+    /* margin-left: 50px; */
+    flex: 8;
+   
+}
+
+.container-mft {/* افقی کردن کادر ها */
+    display: flex;
+    flex-wrap: wrap; /* برای پشتیبانی از صفحات با اندازه‌های مختلف */
+    gap: 5px;
+}
+
+.mft {
+   width: 150px;
+    padding: 10px; 
+    border: 1px solid #fffdfd; 
+    border-radius: 5px;
+    text-align: center;
+    margin-left: 65px;
+    box-shadow: rgb(205, 237, 255) 2px 2px 5px 5px;
+    position: relative; 
+    height: 370px;
+}
+.mft img {
+    width: 100%; 
+    height: auto; 
+    border-radius: 5px; 
+}
+.mft span{
+    color: #0044c4;
+   font-weight: bold;
+   font-size: small;
+}
+.button {
+    
+
+    margin-top: 20px; 
+    width: 140px;
+    height: 30px;
+    border-radius: 10px 0px  0px 10px;
+    background-color: #0044c4;
+    color:white;
+    position: absolute;
+    bottom: 45px;
+    left: 41%;
+    transform: translateX(-50%);
+ font-size: 13px;
+ font-weight: bold;
+
+
+
+}
+.ery2{
+    color: rgb(13, 3, 143);
+    /* text-align: center; */
+}
+.ery3{
+    color: rgb(13, 3, 143);
+    text-align: center;
+}
+.container-brnd {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: center;
+    align-items: center; 
+    gap: 30px;
+}
+
+.brnd {
+    width: 100px;
+    padding: 10px;
+    border: 1px solid #fffdfd;
+    border-radius: 5px;
+    text-align: center;
+    box-shadow: rgb(205, 237, 255) 2px 2px 5px 5px;
+    height: 160px;
+    position: relative;
+}
+
+.brnd img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+.brnd span {
+    color: #0044c4;
+    font-weight: bold;
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    text-align: center;
+}
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around; 
+    align-items: center;
+    padding: 10px;
+    background-color:rgb(13, 3, 143); 
+    text-align: right ;
+    color: white;
+    font-weight: bold;
+
+}
+
+.footer-item {
+    margin: 0 15px; 
+}
+.fot{
+    text-decoration: none;
+    color: white;
+}
+@media (max-width: 1200px) {
+    /*کامپیوتر و تبلت */
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        flex: 1;
+    }
+    .content {
+        flex: 1;
+    }
+  
+}
+
+@media (max-width: 768px) {
+    /*  سایزهای تبلت */
+    header {
+        height: 50px;
+    }
+    .additional-box {
+        top: 50px;
+        height: 40px;
+    }
+    .container {
+        margin-top: 90px;
+    }
+}
+@media ( min-width:576px){
+    .additional-icons{
+        display: inline-block;
+    }
+    .material-icons{
+        display: none !important;
+       }
+       .sidebar{
+        align-items: start;
+    }
+}
+@media (max-width: 576px) {
+    /*   موبایل */
+    .sidebar{
+        align-items: start;
+    }
+    .material-icons{
+        display: inline-block;
+    }
+    .header-box {
+        /* flex-direction: column; */
+        align-items: flex-start;
+    }
+
+    .additional-box {
+        /* flex-direction: column; */
+        padding: 10px;
+    }
+.additional-icons{
+    display: none;
+}
+.material-icons{
+    display: flex;
+}
+    .container {
+        flex-direction: column;
+        margin-top: 120px;
+    }
+
+    .content {
+        padding: 10px;
+    }
+    
+    .footer {
+        padding: 15px;
+        
+    }
+    
+}
+.material-icons{
+    text-decoration: none;
+    color: #205563; 
+  
+}
+.gheymat{
+    margin-top: 20px; 
+    width: 170px;
+    height: 30px;
+    border-radius: 10px;
+    background-color: #0044c4;
+    color: white;
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: bold;
+}
+.logo{
+    margin-top: 20px; 
+    /* width: 140px; */
+    height: 30px;
+    border-radius: 0px 10px  10px 0px;
+    background-color: #0044c4;
+    color:white;
+    position: absolute;
+    bottom: 45px;
+    right:  -8%;
+    transform: translateX(-50%);
+  text-decoration: solid 1px;
+  text-align: center;
+  border: -5px solid;
+}
+/* .mat{
+    padding: 5px;
+    
+} */

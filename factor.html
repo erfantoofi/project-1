@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>factor</title>
+    <link rel="stylesheet" href="factor.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="bootstrap-5.3.3-dist/css/bootstrap.rtl.min.css">
+    <style>
+        body{
+            margin: 0%;
+            padding: 0%;
+        }
+    </style>
+</head>
+<body>
+   
+    <div class="container">
+        <nav class="sidebar" id="sidbar">
+            <div class="mft">
+                <div class="tedad" id="kala">:تعداد کالا ها</div> 
+                <div class="majmo" id="jam">:جمع سبد خرید</div>
+                
+            </div>
+            <button class="final">ورود به صفحه پرداخت</button>
+        </nav>
+        
+    <div id="shopping-list">
+            
+        <div>      
+            <div dir="rtl" id="empty-message" style="display: none; color: red;">
+                <svg class="empty"  width="617" height="540" viewBox="0 0 617 540" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                    <g filter="url(#filter0_i_3_3)">
+                    <rect width="617" height="540" rx="172" fill="url(#pattern0_3_3)"/>
+                    </g>
+                    <defs>
+                    <filter id="filter0_i_3_3" x="0" y="0" width="617" height="544" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                    <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                    <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+                    <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+                    <feOffset dy="4"/>
+                    <feGaussianBlur stdDeviation="2"/>
+                    <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+                    <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+                    <feBlend mode="normal" in2="shape" result="effect1_innerShadow_3_3"/>
+                    </filter>
+                    <pattern id="pattern0_3_3" patternContentUnits="objectBoundingBox" width="1" height="1">
+                    <use xlink:href="#image0_3_3" transform="matrix(0.0078125 0 0 0.0089265 0 -0.0712963)"/>
+                    </pattern>
+                    <image id="image0_3_3" width="128" height="128" xlink:href="data:image/png;base64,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"/>
+                    </defs>
+                    </svg>
+                    <br>
+                    <p class="empty-message">  سبد خرید شما خالی است. </p>
+               </div> 
+        </div>
+        
+    </div> 
+    <script src="factor.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
