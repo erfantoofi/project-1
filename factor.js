@@ -132,34 +132,46 @@ window.addEventListener('DOMContentLoaded', function() {
        const trashList=  document.querySelectorAll(".trash")
 
     
-    trashList.forEach(button => {
-        button.addEventListener('click', function(event) {
-            const targetButton = event.target.closest(".trash");
-            if (targetButton) {
-                const parent = targetButton.parentNode.parentNode; 
-                const temp = parent.getElementsByClassName('cont')[0];
-                const newcont = parseInt(temp.textContent); 
+   
     
-                const temp_price = parent.getElementsByClassName('prc')[0];
-                let splitArrye = temp_price.textContent.split(':')[1];
-                const localPrice = parseInt(splitArrye.replace(/,/g, ''), 10);
-    
-               
-                totalQuantity -= newcont;
-                totalPrice -= localPrice * newcont;
-                kalaElement.innerText = `تعداد کالاها: ${totalQuantity}`;
-                jamElement.innerText = `جمع سبد خرید: ${formatPrice(totalPrice)} تومان`;
-    
-            
-                parent.remove(); 
-    
-               
-                if (totalQuantity === 0) {
-                    emptyMessage.style.display = 'block';
-                }
+const trashList = document.querySelectorAll(".trash");
+
+trashList.forEach(button => {
+    button.addEventListener('click', function(event) {
+        const targetButton = event.target.closest(".trash");
+
+        if (targetButton) {
+            const parent = targetButton.parentNode.parentNode;
+            const temp = parent.getElementsByClassName('cont')[0];
+            const newcont = parseInt(temp.textContent);
+
+            const temp_price = parent.getElementsByClassName('prc')[0];
+            let splitArrye = temp_price.textContent.split(':')[1];
+            const localPrice = parseInt(splitArrye.replace(/,/g, ''), 10);
+
+            totalQuantity -= newcont;
+            totalPrice -= localPrice * newcont;
+
+            kalaElement.innerText = `تعداد کالاها: ${totalQuantity}`;
+            jamElement.innerText = `جمع سبد خرید: ${formatPrice(totalPrice)} تومان`;
+
+            // حذف محصول از localStorage
+            const data = JSON.parse(localStorage.getItem("shop")) || [];
+            const productInfo = parent.querySelector(".aks").textContent;
+
+            const updatedData = data.filter(item => item.info !== productInfo);
+
+            localStorage.setItem("shop", JSON.stringify(updatedData));
+
+            parent.remove();
+
+            if (totalQuantity === 0) {
+                emptyMessage.style.display = 'block';
             }
-        });
+        }
     });
+});
+
      
     } else {
         emptyMessage.style.display = 'block';
